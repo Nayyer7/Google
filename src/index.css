@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Readex Pro", system-ui, sans-serif;
+  --font-editorial: "Amiri", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #f5f4f0;
+    color: #141518;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Reels kinetic equalizer bars */
+@keyframes eqPulse {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes progressSweep {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes revealCard {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-eq {
+  transform-origin: bottom center;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+.animate-reel-float {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-reel-progress {
+  transform-origin: right center;
+  animation: progressSweep 6s linear infinite;
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 8s ease-in-out infinite alternate;
+}
+
+.animate-reel-reveal {
+  animation: revealCard 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* iPhone Lockscreen: screen-off -> wake-up -> Dynamic Island pulse -> notification arrival */
+@keyframes iphoneScreenDarken {
+  0%,
+  16% {
+    opacity: 0.96;
+  }
+  30%,
+  86% {
+    opacity: 0;
+  }
+  95%,
+  100% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes iphoneWakeGlow {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.72;
+  }
+  42%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes iphoneClockWake {
+  0%,
+  15% {
+    opacity: 0.14;
+    transform: scale(0.985);
+  }
+  31%,
+  86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes iphoneIslandPulse {
+  0%,
+  16% {
+    transform: scaleX(1) scaleY(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+  24% {
+    transform: scaleX(1.26) scaleY(1.16);
+    box-shadow: 0 0 18px 2px rgba(255, 255, 255, 0.22);
+  }
+  34% {
+    transform: scaleX(1.06) scaleY(1.03);
+    box-shadow: 0 0 8px 0 rgba(255, 255, 255, 0.08);
+  }
+  44%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes iphoneNotifArrive {
+  0%,
+  21% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.92);
+    filter: blur(4px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(5px) scale(1.018);
+    filter: blur(0px);
+  }
+  36%,
+  85% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: blur(0px);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+    filter: blur(2px);
+  }
+}
+
+@keyframes iphoneNotifShimmer {
+  0%,
+  28% {
+    transform: translateX(120%) skewX(-18deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  48%,
+  100% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-iphone-screen-off {
+  animation: iphoneScreenDarken 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-iphone-wake-glow {
+  animation: iphoneWakeGlow 5.6s ease-out infinite;
+}
+
+.animate-iphone-clock-wake {
+  animation: iphoneClockWake 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-iphone-island {
+  animation: iphoneIslandPulse 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-iphone-notif-pop {
+  animation: iphoneNotifArrive 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-iphone-notif-shimmer {
+  animation: iphoneNotifShimmer 5.6s ease-out infinite;
+}
+
+/* Subtle analog film grain overlay */
+.film-grain-overlay {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(0, 0, 0, 0.08) 0.6px, transparent 0.7px);
+  background-size: 7px 7px, 9px 9px;
+  background-position: 0 0, 3px 4px;
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 21, 24, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 21, 24, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

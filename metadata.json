@@ -1,0 +1,6 @@
+{
+  "name": "سَطْر — منصة يومياتك ومنشورات إنستغرام",
+  "description": "استوديو تواصل اجتماعي يومي لتحويل خواطرك واسمك وصورتك إلى بطاقات أنيقة كأنها صادرة عن منصة شهيرة وجاهزة للمشاركة على إنستغرام.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
